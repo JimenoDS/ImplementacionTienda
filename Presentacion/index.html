@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Facturación por Capas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="hoja-factura">
+        <header>
+            <div class="logo">MI TIENDA S.A.</div>
+            <div class="datos-empresa">
+                <p>RUC: 0102030405001</p>
+                <p>Dirección: Av. Siempre Viva 123</p>
+                <p>Teléfono: 555-0199</p>
+            </div>
+        </header>
+
+        <hr>
+
+        <div class="seccion-cliente">
+            <h3>Datos del Cliente</h3>
+            <div class="fila-input">
+                <input type="text" id="txtCliente" placeholder="Nombre del Cliente" class="input-largo">
+                <input type="text" id="txtRuc" placeholder="RUC / Cédula">
+            </div>
+        </div>
+
+        <div class="seccion-agregar">
+            <input type="text" id="txtProducto" placeholder="Descripción del producto" class="input-largo">
+            <input type="number" id="txtCantidad" placeholder="Cant." class="input-corto">
+            <input type="number" id="txtPrecio" placeholder="Precio Unit." class="input-medio">
+            <button onclick="agregarLinea()">+ Agregar</button>
+        </div>
+
+        <table class="tabla-factura">
+            <thead>
+                <tr>
+                    <th>Cant.</th>
+                    <th>Descripción</th>
+                    <th>P. Unitario</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+                </tbody>
+        </table>
+
+        <div class="seccion-totales">
+            <div class="fila-total">
+                <span>Subtotal:</span>
+                <span id="lblSubtotal">$0.00</span>
+            </div>
+            <div class="fila-total">
+                <span>IVA (15%):</span>
+                <span id="lblIva">$0.00</span>
+            </div>
+            <div class="fila-total total-final">
+                <span>TOTAL A PAGAR:</span>
+                <span id="lblTotal">$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="../datos/repositorio.js"></script>
+    <script src="../logica/servicio.js"></script>
+    <script src="controlador.js"></script>
+
+</body>
+</html>
